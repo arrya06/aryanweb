@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05060f">
+  <meta name="description" content="Aryan Jethuri — Career Quest. An interactive 3D portfolio you play through. Explore five chapters, collect hidden data shards and unlock the story.">
+  <title>Aryan Jethuri — Career Quest · Interactive 3D Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c9f85a'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-size='30' font-weight='900' text-anchor='middle' fill='%23070b14'%3EAJ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-booting">
+
+  <!-- ══════════ SVG ICON SPRITE ══════════ -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/><path d="M5 21h8"/></symbol>
+    <symbol id="i-portal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4.5 4.5 0 0 1 0 6"/><path d="M18.8 6.2a8.5 8.5 0 0 1 0 11.6"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16.5 9.5 5 5"/><path d="m21.5 9.5-5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-shard" viewBox="0 0 24 24"><path d="M12 2.2 19 9l-7 12.8L5 9l7-6.8Z"/><path d="M5 9h14"/><path d="m9.2 9 2.8 9.5L14.8 9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 6.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/><path d="m5 2.5.6 1.4L7 4.5l-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6L5 2.5Z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/><path d="M11 7.5h5"/><path d="M11 16.5h5"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4l-.7 4.2a2.5 2.5 0 0 1-4.4 1.2L15 15H9l-1.9 2.4a2.5 2.5 0 0 1-4.4-1.2L2 12a4 4 0 0 1 4-4Z"/><path d="M7.5 10.5v3"/><path d="M6 12h3"/><path d="M15.5 11.5h.01"/><path d="M17.5 13.5h.01"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M8 12h7"/><path d="M8 16h5"/></symbol>
+    <symbol id="i-chef" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M8 8c0-2 1.5-2 1.5-4"/><path d="M12 8c0-2 1.5-2 1.5-4"/><path d="M16 8c0-2 1.5-2 1.5-4"/><path d="M3 20h18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 16v-4"/><path d="M12 16V8"/><path d="M16 16v-6"/><path d="M20 16V5"/></symbol>
+    <symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-24 12 12)"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1Z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12.5 15.5 8.5 11.5c1.2-4.4 4.4-7.6 10.5-8.5-.9 6.1-4.1 9.3-8.5 10.5Z"/><path d="m8.5 11.5-3.5.8L3 15l4 .5 1.5 4 2.7-2 .3-3.5"/><circle cx="14.8" cy="9.2" r="1.8"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.2 5.8L8 16l2.2-5.8L16 8Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-7.5L3 9.5 21 3Z"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.2"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/><path d="M9.5 16.5h5"/><path d="M2 12v3"/><path d="M22 12v3"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <!-- ══════════ 3D STAGE ══════════ -->
+  <div id="stage" class="stage" aria-hidden="true"></div>
+  <div class="scene-fx" aria-hidden="true"></div>
+
+  <!-- ══════════ IN-WORLD UI ══════════ -->
+  <div id="worldUI" class="world-ui">
+    <div id="stationLabels" class="station-labels"></div>
+    <div id="prompt" class="prompt" aria-live="polite">
+      <span class="prompt-key" id="promptKey">E</span>
+      <span class="prompt-text" id="promptText">Interact</span>
+    </div>
+    <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  </div>
+
+  <!-- ══════════ HUD ══════════ -->
+  <header id="hudTop" class="hud-top" aria-label="Player status">
+    <div class="brand panel corner-cut">
+      <div class="brand-mark" aria-hidden="true">AJ</div>
+      <div class="brand-copy">
+        <span class="brand-name">ARYAN JETHURI</span>
+        <span class="brand-sub">CAREER QUEST · S01</span>
+      </div>
+    </div>
+
+    <div class="xp-panel panel" aria-label="Experience">
+      <div class="xp-level" id="xpLevel">LV 1</div>
+      <div class="xp-body">
+        <div class="xp-meta">
+          <span class="xp-title"><i class="live-dot"></i><span id="xpTitle">ROOKIE</span></span>
+          <span class="xp-value"><b id="xpNow">0</b> / <span id="xpGoal">120</span> XP</span>
+        </div>
+        <div class="xp-track" id="xpTrack" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0">
+          <span class="xp-fill" id="xpFill"></span>
+          <span class="xp-shine" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <div class="shard-chip panel" id="shardChip" title="Data shards found">
+        <svg class="icon" aria-hidden="true"><use href="#i-shard"></use></svg>
+        <span><b id="shardCount">0</b><small>/5</small></span>
+      </div>
+      <button class="icon-btn panel" id="soundBtn" type="button" aria-label="Mute sound" title="Sound on/off">
+        <svg class="icon icon-sound-on" aria-hidden="true"><use href="#i-volume"></use></svg>
+        <svg class="icon icon-sound-off" aria-hidden="true"><use href="#i-volume-x"></use></svg>
+      </button>
+      <button class="menu-btn panel" id="menuBtn" type="button" aria-label="Open mission menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <span>MENU</span>
+      </button>
+    </div>
+  </header>
+
+  <button id="questToggle" class="quest-toggle panel" type="button" aria-label="Open quest log" aria-expanded="false" aria-controls="questPanel">
+    <svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg>
+    <span>QUESTS</span>
+    <b id="questToggleCount">0/5</b>
+  </button>
+  <button id="questBackdrop" class="quest-backdrop" type="button" aria-label="Close quest log" tabindex="-1"></button>
+
+  <aside id="questPanel" class="quest-panel panel" aria-label="Main quest">
+    <div class="quest-head">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> MAIN QUEST</p>
+        <h2>Unlock the portfolio</h2>
+      </div>
+      <button id="questClose" class="icon-btn ghost quest-close" type="button" aria-label="Close quest log">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="quest-progress">
+      <div class="quest-progress-row">
+        <span id="questCount">0 / 5 chapters</span>
+        <span id="questPct">0%</span>
+      </div>
+      <div class="quest-track"><span id="questFill"></span></div>
+    </div>
+    <div id="questList" class="quest-list"></div>
+    <p class="quest-foot">
+      <svg class="icon" aria-hidden="true"><use href="#i-shard"></use></svg>
+      <span>Find 5 hidden <b>data shards</b> for bonus XP</span>
+    </p>
+  </aside>
+
+  <div class="radar panel" id="radarPanel" aria-hidden="true">
+    <div class="radar-head">
+      <span>RADAR</span>
+      <span class="radar-live"><i></i>ORBIT-7</span>
+    </div>
+    <div class="radar-screen"><canvas id="radar" width="320" height="320"></canvas></div>
+  </div>
+
+  <div class="controls-hint panel" id="controlsHint" aria-hidden="true">
+    <span class="hint-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Fly</span></span>
+    <span class="hint-sep"></span>
+    <span class="hint-group"><kbd>E</kbd><span>Interact</span></span>
+    <span class="hint-sep"></span>
+    <span class="hint-group"><kbd>M</kbd><span>Menu</span></span>
+  </div>
+
+  <div class="touch-ui" id="touchUI">
+    <div class="joystick" id="joystick" aria-label="Movement joystick">
+      <div class="joystick-ring"></div>
+      <div class="joystick-knob" id="joystickKnob">
+        <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+      </div>
+    </div>
+    <button class="action-btn" id="actionBtn" type="button" aria-label="Interact">
+      <span class="action-key">E</span>
+      <span class="action-label" id="actionLabel">INTERACT</span>
+    </button>
+  </div>
+
+  <div id="warpFlash" class="warp-flash" aria-hidden="true"></div>
+
+  <!-- ══════════ GUIDE DIALOG ══════════ -->
+  <div id="dialog" class="dialog-layer" aria-hidden="true">
+    <div class="dialog-box panel" id="dialogBox" role="dialog" aria-live="polite">
+      <div class="dialog-portrait" aria-hidden="true">
+        <svg class="icon" aria-hidden="true"><use href="#i-bot"></use></svg>
+        <span class="portrait-status"></span>
+      </div>
+      <div class="dialog-main">
+        <div class="dialog-top">
+          <span class="dialog-speaker">BYTE <em>// GUIDE BOT</em></span>
+          <span class="dialog-count" id="dialogCount">1 / 3</span>
+        </div>
+        <p class="dialog-text" id="dialogText"></p>
+      </div>
+      <div class="dialog-next" aria-hidden="true">
+        <kbd id="dialogNextKey">E</kbd>
+        <span>Continue</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ CONTENT MODAL ══════════ -->
+  <div id="contentModal" class="modal-layer" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal panel" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-head">
+        <div class="modal-topline">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modal-code" id="modalCode">STATION_01 // HOME_BASE</span>
+          <span class="modal-earned" id="modalEarned"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Completed</span>
+        </div>
+        <div class="modal-title-row">
+          <div class="modal-icon" id="modalIcon"><svg class="icon" aria-hidden="true"><use href="#i-house"></use></svg></div>
+          <div class="modal-title-copy">
+            <p class="modal-kicker" id="modalKicker">Chapter 01 · Home Base</p>
+            <h2 id="modalTitle">About Aryan</h2>
+          </div>
+          <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close chapter">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+      </header>
+      <div class="modal-body" id="modalBody" tabindex="-1"></div>
+      <footer class="modal-foot">
+        <span class="modal-hint"><kbd>ESC</kbd> Close</span>
+        <button class="btn btn-ghost" id="modalNext" type="button">
+          <span id="modalNextLabel">Next chapter</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ══════════ MISSION MENU ══════════ -->
+  <div id="menuLayer" class="menu-layer" aria-hidden="true">
+    <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="Close menu" tabindex="-1"></button>
+    <aside class="menu-drawer panel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+      <div class="menu-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> PAUSED</p>
+          <h2 id="menuTitle">Mission Menu</h2>
+        </div>
+        <button id="menuClose" class="icon-btn ghost" type="button" aria-label="Close menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="menu-body">
+        <section>
+          <h3 class="menu-label">QUEST LOG <span id="menuQuestCount">0/5</span></h3>
+          <div id="menuQuestList" class="menu-quests"></div>
+        </section>
+        <section>
+          <h3 class="menu-label">HOW TO PLAY</h3>
+          <ul class="howto">
+            <li><kbd>W A S D</kbd><span>Fly your hover-drone around the planet</span></li>
+            <li><kbd>E</kbd><span>Interact with a nearby station or talk to BYTE</span></li>
+            <li><kbd>Click</kbd><span>Tap any station label to warp straight there</span></li>
+            <li><kbd>Esc</kbd><span>Close panels and pause the action</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="menu-label">OPTIONS</h3>
+          <div class="option-row">
+            <div><b>Sound &amp; music</b><small>Synth soundtrack and sound effects</small></div>
+            <button class="toggle" id="soundToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound"><span></span></button>
+          </div>
+          <div class="option-row">
+            <div><b>Reset progress</b><small>Clear chapters, shards and XP</small></div>
+            <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Reset save</button>
+          </div>
+        </section>
+      </div>
+      <div class="menu-foot">
+        <span>ARYAN JETHURI · CAREER QUEST</span>
+        <span>v1.0</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ══════════ FINALE ══════════ -->
+  <div id="finale" class="finale-layer" aria-hidden="true">
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <section class="finale-card panel" role="dialog" aria-modal="true" aria-labelledby="finaleTitle">
+      <div class="finale-badge" aria-hidden="true">
+        <span class="finale-rays"></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg>
+      </div>
+      <p class="eyebrow"><span class="dot"></span> QUEST COMPLETE</p>
+      <h2 id="finaleTitle">Portfolio unlocked.</h2>
+      <p class="finale-copy">You explored every corner of Aryan's universe. That's the whole portfolio — chapter clear, explorer.</p>
+      <div class="finale-stats" id="finaleStats"></div>
+      <div class="finale-badges" id="finaleBadges"></div>
+      <div class="finale-actions">
+        <button class="btn btn-primary" id="finaleHello" type="button">Say hello to Aryan <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        <button class="btn btn-ghost" id="finaleClose" type="button">Keep exploring</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════ START SCREEN ══════════ -->
+  <section id="startScreen" class="start-screen" aria-labelledby="startTitle">
+    <div class="start-inner">
+      <div class="start-copy">
+        <p class="eyebrow start-eyebrow"><span class="dot"></span> PLAYER ONE · READY <span class="eyebrow-sep">/</span> INTERACTIVE PORTFOLIO</p>
+        <h1 id="startTitle" class="start-title">
+          <span class="title-name">ARYAN JETHURI</span>
+          <span class="title-game">CAREER QUEST</span>
+        </h1>
+        <p class="start-lead">A portfolio you don't just scroll — you pilot through. Explore a tiny 3D planet, unlock five chapters of Aryan's story and hunt down every hidden data shard.</p>
+        <div class="start-cta-row">
+          <button id="startBtn" class="btn btn-primary btn-xl" type="button">
+            <span class="btn-icon"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+            <span class="btn-label">
+              <b id="startBtnLabel">PRESS START</b>
+              <small id="startBtnSub">New game · Sound on</small>
+            </span>
+          </button>
+          <div class="start-keys" aria-hidden="true">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Fly</span>
+            <span><kbd>E</kbd> Interact</span>
+            <span><kbd>Click</kbd> Travel</span>
+          </div>
+        </div>
+        <dl class="start-stats">
+          <div><dt>05</dt><dd>Chapters</dd></div>
+          <div><dt>05</dt><dd>Data shards</dd></div>
+          <div><dt>3D</dt><dd>Three.js world</dd></div>
+          <div><dt>∞</dt><dd>Curiosity</dd></div>
+        </dl>
+      </div>
+
+      <aside class="player-card panel" aria-label="Player card">
+        <div class="pc-top"><span>PLAYER CARD</span><span>ID // AJ-01</span></div>
+        <div class="pc-main">
+          <div class="pc-avatar">
+            <span class="pc-avatar-glow" aria-hidden="true"></span>
+            <canvas id="startAvatar" width="440" height="520" aria-hidden="true"></canvas>
+          </div>
+          <div class="pc-info">
+            <p class="pc-class">CLASS</p>
+            <h2>Web Developer</h2>
+            <p class="pc-name">Aryan Jethuri</p>
+            <p class="pc-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Dehradun, Uttarakhand · India</p>
+          </div>
+        </div>
+        <div class="pc-divider"></div>
+        <div class="pc-quests">
+          <p class="pc-label">TODAY'S QUEST</p>
+          <ul>
+            <li><span>01</span> Unlock every chapter</li>
+            <li><span>02</span> Collect 5 hidden data shards</li>
+            <li><span>03</span> Reach the Contact portal</li>
+          </ul>
+        </div>
+        <div class="pc-bottom">
+          <span><i class="live-dot"></i> WORLD ONLINE</span>
+          <span id="pcSave">NO SAVE DATA</span>
+        </div>
+      </aside>
+    </div>
+    <footer class="start-foot">
+      <span>Three.js · Web Audio · 0 external 3D assets</span>
+      <span>Best experienced with sound on</span>
+    </footer>
+  </section>
+
+  <!-- ══════════ BOOT LOADER · ORBIT-7 // BOOT SEQUENCE ══════════ -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader-sky" aria-hidden="true">
+      <div class="loader-stars stars-a"></div>
+      <div class="loader-stars stars-b"></div>
+      <div class="loader-scan"></div>
+    </div>
+    <div class="loader-planet" aria-hidden="true">
+      <div class="lp-glow"></div>
+      <div class="lp-body"></div>
+      <div class="lp-orbit"><span class="lp-ship"><svg class="icon" aria-hidden="true"><use href="#i-rocket"></use></svg></span></div>
+    </div>
+
+    <div class="loader-top">
+      <span class="loader-brand"><i class="loader-live"></i>ARYAN JETHURI</span>
+      <span class="loader-tag">ORBIT-7 // BOOT SEQUENCE</span>
+      <button id="skipBoot" class="skip-boot" type="button">Skip intro <kbd>Esc</kbd></button>
+    </div>
+
+    <div class="loader-center">
+      <div class="hello-aura" aria-hidden="true"></div>
+      <div class="loader-signal">
+        <i class="ls-dot" aria-hidden="true"></i>
+        <span id="loaderSignal">INCOMING TRANSMISSION</span>
+        <span class="ls-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="ls-index" id="loaderIndex">01 / 17</span>
+      </div>
+      <div class="hello-stage"><span id="helloWord" class="hello-word">Hello</span></div>
+      <div id="helloLang" class="hello-lang">ENGLISH</div>
+      <div id="loaderDots" class="loader-dots" aria-hidden="true"></div>
+    </div>
+
+    <div class="loader-console">
+      <div class="lc-systems" id="loaderSystems"></div>
+      <div class="loader-progress"><span class="loader-bar" id="loaderBar"></span></div>
+      <div class="loader-meta">
+        <span class="lm-status"><i class="lm-caret" aria-hidden="true"></i><span id="loaderStatus">Waking up the universe</span></span>
+        <span id="loaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">This interactive portfolio needs JavaScript enabled. Please turn it on and reload.</div>
+  </noscript>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
